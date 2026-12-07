@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F172A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Eric Interprise - Ubucuruzi</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+  html, body { width: 100%; min-height: 100vh; background: #F1F5F9; color: #0F172A; overflow-x: hidden; }
+  header { background: #0F172A; color: #FACC15; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .logo { font-size: 16px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
+  .badge { background: #FACC15; color: #0F172A; font-size: 10px; font-weight: bold; padding: 3px 7px; border-radius: 999px; }
+  .top-btns { display: flex; gap: 6px; }
+  .btn-gold { background: #FACC15; color: #0F172A; border: none; padding: 8px 11px; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; }
+  .btn-dark { background: #1E293B; color: #FFFFFF; border: 1px solid #334155; padding: 8px 9px; border-radius: 8px; font-weight: bold; font-size: 11px; cursor: pointer; }
+  .btn-green { background: #16A34A; color: #FFFFFF; border: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; }
+  .btn-red { background: #DC2626; color: #FFFFFF; border: none; padding: 6px 9px; border-radius: 6px; font-weight: bold; font-size: 11px; cursor: pointer; }
+
+  nav { background: #0F172A; padding: 6px 10px 11px; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FACC15 #1E293B; }
+  nav::-webkit-scrollbar { height: 5px; }
+  nav::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 999px; }
+  .tab { flex: 0 0 auto; border: none; border-radius: 8px; padding: 8px 11px; color: #FFFFFF; font-size: 11px; font-weight: bold; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+  .tab.active { outline: 2px solid #FACC15; }
+  .c1 { background: #2563EB; }
+  .c2 { background: #059669; }
+  .c3 { background: #D97706; }
+  .c4 { background: #7C3AED; }
+  .c5 { background: #DC2626; }
+  .c6 { background: #EA580C; }
+  .c7 { background: #0891B2; }
+  .c8 { background: #4F46E5; }
+  .c9 { background: #15803D; }
+  .c10 { background: #B45309; }
+
+  .container { max-width: 1050px; margin: 0 auto; padding: 12px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media(min-width:768px){ .cards { grid-template-columns: repeat(4, 1fr); } }
+  .card { background: #FFFFFF; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.06); }
+  .kpi-title { font-size: 11px; color: #475569; font-weight: bold; }
+  .kpi-val { font-size: 16px; font-weight: bold; margin-top: 4px; color: #0F172A; }
+  .g { border-left: 5px solid #16A34A; }
+  .r { border-left: 5px solid #DC2626; }
+  .b { border-left: 5px solid #2563EB; }
+  .y { border-left: 5px solid #EAB308; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media(min-width:640px){ .grid2 { grid-template-columns: repeat(2, 1fr); } }
+  label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; color: #334155; }
+  input, select { width: 100%; padding: 9px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 13px; margin-bottom: 10px; background: #FFFFFF; color: #0F172A; }
+  input[readonly] { background: #F8FAFC; font-weight: bold; }
+  .tbl-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 8px; border-bottom: 1px solid #E2E8F0; text-align: left; white-space: nowrap; }
+  th { background: #F8FAFC; font-weight: bold; }
+  .alert { background: #FEF9C3; border: 1px solid #FACC15; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; margin-bottom: 10px; display: none; }
+
+  @media print {
+    header, nav, .no-print { display: none !important; }
+    body { background: #FFFFFF; }
+    .card { box-shadow: none; border: 1px solid #CBD5E1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌾 Eric Interprise <span class="badge">ONLINE</span></div>
+  <div class="top-btns no-print">
+    <button type="button" class="btn-gold" onclick="openTab('sale')">+ ANDIKA</button>
+    <button type="button" class="btn-dark" onclick="exportBackup()">BACKUP</button>
+    <button type="button" class="btn-dark" onclick="document.getElementById('restoreInput').click()">RESTORE</button>
+    <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="importBackup(event)">
+  </div>
+</header>
+
+<nav class="no-print">
+  <button type="button" class="tab c1 active" data-tab="dash" onclick="openTab('dash')">DASHBOARD</button>
+  <button type="button" class="tab c2" data-tab="in" onclick="openTab('in')">IBYINJIYE</button>
+  <button type="button" class="tab c3" data-tab="sale" onclick="openTab('sale')">IBYAGURISHIJWE</button>
+  <button type="button" class="tab c4" data-tab="stock" onclick="openTab('stock')">STOCK</button>
+  <button type="button" class="tab c5" data-tab="debt" onclick="openTab('debt')">AMADENI</button>
+  <button type="button" class="tab c6" data-tab="out" onclick="openTab('out')">IBYASOHOTSE</button>
+  <button type="button" class="tab c7" data-tab="day" onclick="openTab('day')">UYU MUNSI</button>
+  <button type="button" class="tab c8" data-tab="top" onclick="openTab('top')">MOST SOLD PRODUCTS</button>
+  <button type="button" class="tab c9" data-tab="farm" onclick="openTab('farm')">UBWOROZI</button>
+  <button type="button" class="tab c10" data-tab="rep" onclick="openTab('rep')">RAPORO</button>
+</nav>
+
+<div class="container">
+  <div id="alertBox" class="alert"></div>
+
+  <!-- DASHBOARD -->
+  <div id="page-dash" class="page active">
+    <div class="cards">
+      <div class="card g"><div class="kpi-title">Amafaranga Yinjiye</div><div class="kpi-val" id="k-in">RWF 0</div></div>
+      <div class="card r"><div class="kpi-title">Amafaranga Yasohotse</div><div class="kpi-val" id="k-out">RWF 0</div></div>
+      <div class="card b"><div class="kpi-title">Stock Isigaye</div><div class="kpi-val" id="k-stock">0</div></div>
+      <div class="card y"><div class="kpi-title">Inyungu</div><div class="kpi-val" id="k-profit">RWF 0</div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Ibyaherutse Kwandikwa (5 Biheruka)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Itariki</th><th>Igikorwa</th><th>Igicuruzwa</th><th>Ingano</th><th>Amafaranga</th></tr></thead>
+          <tbody id="recentBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- IBYINJIYE -->
+  <div id="page-in" class="page">
+    <div class="card">
+      <h3 style="margin-bottom:10px;">IBYINJIYE (PURCHASES)</h3>
+      <form onsubmit="addPurchase(event)">
+        <div class="grid2">
+          <div><label>Itariki</label><input type="date" id="p-date" required></div>
+          <div>
+            <label>Igicuruzwa</label>
+            <select id="p-prod" onchange="checkOther('p-prod','p-other')" required></select>
+          </div>
+          <div id="p-other-wrap" style="display:none"><label>Andika Igicuruzwa (Others)</label><input type="text" id="p-other"></div>
+          <div><label>Umubare Waguze</label><input type="number" id="p-qty" step="any" min="0" oninput="calcP()" required></div>
+          <div><label>Igiciro Kimwe (RWF)</label><input type="number" id="p-price" step="any" min="0" oninput="calcP()" required></div>
+          <div><label>Amafaranga Yose Yaguze</label><input type="text" id="p-total" readonly value="RWF 0"></div>
+          <div><label>Uwagurishije</label><input type="text" id="p-sup"></div>
+          <div><label>Amafaranga Yishyuwe (RWF)</label><input type="number" id="p-paid" step="any" min="0" value="0"></div>
+        </div>
+        <button type="submit" class="btn-green">BIKA</button>
+      </form>
+    </div>
+    <div class="card">
+      <input type="text" id="s-p" placeholder="Shakisha..." oninput="drawAll()">
+      <div class="tbl-wrap"><table><thead><tr><th>Itariki</th><th>Igicuruzwa</th><th>Umubare</th><th>Yose</th><th>Yishyuwe</th><th>Uwagurishije</th><th></th></tr></thead><tbody id="pBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- IBYAGURISHIJWE -->
+  <div id="page-sale" class="page">
+    <div class="card">
+      <h3 style="margin-bottom:10px;">IBYAGURISHIJWE (SALES)</h3>
+      <form onsubmit="addSale(event)">
+        <div class="grid2">
+          <div><label>Itariki n'Isaha</label><input type="text" id="s-dt" readonly></div>
+          <div>
+            <label>Igicuruzwa</label>
+            <select id="s-prod" onchange="checkOther('s-prod','s-other')" required></select>
+          </div>
+          <div id="s-other-wrap" style="display:none"><label>Andika Igicuruzwa (Others)</label><input type="text" id="s-other"></div>
+          <div><label>Ingano Yagurishijwe</label><input type="number" id="s-qty" step="any" min="0" oninput="calcS()" required></div>
+          <div><label>Igiciro Kimwe cyo Kugurisha (RWF)</label><input type="number" id="s-price" step="any" min="0" oninput="calcS()" required></div>
+          <div><label>Amafaranga Yose Yagurishijwe</label><input type="text" id="s-total" readonly value="RWF 0"></div>
+          <div><label>Uwaguriye (Optional)</label><input type="text" id="s-cust" placeholder="Ntibitegetswe"></div>
+          <div>
+            <label>Uburyo Yishyuye</label>
+            <select id="s-pay">
+              <option value="Cash">Cash</option>
+              <option value="Mobile Money">Mobile Money</option>
+              <option value="Ideni">Ideni</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-green">BIKA</button>
+      </form>
+    </div>
+    <div class="card">
+      <input type="text" id="s-s" placeholder="Shakisha..." oninput="drawAll()">
+      <div class="tbl-wrap"><table><thead><tr><th>Itariki</th><th>Igicuruzwa</th><th>Ingano</th><th>Yose</th><th>Umukiriya</th><th>Uburyo</th><th></th></tr></thead><tbody id="sBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- STOCK -->
+  <div id="page-stock" class="page">
+    <div class="card">
+      <h3 style="margin-bottom:10px;">STOCK (IBISIGAYE)</h3>
+      <form onsubmit="addStock(event)">
+        <div class="grid2">
+          <div><label>Igicuruzwa</label><select id="st-prod" onchange="checkOther('st-prod','st-other')" required></select></div>
+          <div id="st-other-wrap" style="display:none"><label>Andika Igicuruzwa (Others)</label><input type="text" id="st-other"></div>
+          <div><label>Umubare Winjiye</label><input type="number" id="st-in" step="any" min="0" value="0" required></div>
+          <div><label>Igiciro cyo Kugura (RWF)</label><input type="number" id="st-buy" step="any" min="0" value="0" required></div>
+          <div><label>Igiciro cyo Kugurisha (RWF)</label><input type="number" id="st-sell" step="any" min="0" value="0" required></div>
+        </div>
+        <button type="submit" class="btn-green">+ IGICURUZWA GISHYA</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap"><table><thead><tr><th>Igicuruzwa</th><th>Winjiye</th><th>Wagurishijwe</th><th>Usigaye</th><th>Kugura</th><th>Kugurisha</th><th>Status</th></tr></thead><tbody id="stBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- AMADENI -->
+  <div id="page-debt" class="page">
+    <div class="card">
+      <h3 style="margin-bottom:10px;">AMADENI (DEBTS)</h3>
+      <form onsubmit="addDebt(event)">
+        <div class="grid2">
+          <div><label>Umukiriya (Optional)</label><input type="text" id="d-cust" placeholder="Ntibitegetswe"></div>
+          <div><label>Igicuruzwa</label><select id="d-prod" onchange="checkOther('d-prod','d-other')"></select></div>
+          <div id="d-other-wrap" style="display:none"><label>Andika Igicuruzwa (Others)</label><input type="text" id="d-other"></div>
+          <div><label>Ingano</label><input type="number" id="d-qty" step="any" min="0" value="1"></div>
+          <div><label>Umwenda (RWF)</label><input type="number" id="d-amt" step="any" min="0" required></div>
+          <div><label>Yishyuye (RWF)</label><input type="number" id="d-paid" step="any" min="0" value="0"></div>
+        </div>
+        <button type="submit" class="btn-green">BIKA IDENI</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap"><table><thead><tr><th>Umukiriya</th><th>Igicuruzwa</th><th>Umwenda</th><th>Yishyuye</th><th>Asigaje</th><th>Status</th><th>Igikorwa</th></tr></thead><tbody id="dBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- IBYASOHOTSE -->
+  <div id="page-out" class="page">
+    <div class="card">
+      <h3 style="margin-bottom:10px;">IBYASOHOTSE (EXPENSES)</h3>
+      <form onsubmit="addExpense(event)">
+        <div class="grid2">
+          <div><label>Itariki</label><input type="date" id="e-date" required></div>
+          <div><label>Icyo Yakoreshejwe</label><input type="text" id="e-what" required></div>
+          <div><label>Amafaranga (RWF)</label><input type="number" id="e-amt" step="any" min="0" required></div>
+          <div><label>Uwakoze</label><input type="text" id="e-who"></div>
+          <div><label>Icyiciro</label><select id="e-cat"><option>Transport</option><option>Umushahara</option><option>Ubukode</option><option>Ibindi</option></select></div>
+          <div><label>Ibisobanuro</label><input type="text" id="e-note"></div>
+        </div>
+        <button type="submit" class="btn-green">BIKA</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap"><table><thead><tr><th>Itariki</th><th>Icyo Yakoreshejwe</th><th>Amafaranga</th><th>Icyiciro</th><th></th></tr></thead><tbody id="eBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- UYU MUNSI -->
+  <div id="page-day" class="page">
+    <div class="cards">
+      <div class="card b"><div class="kpi-title">Total Ibyacurujwe Uyu Munsi</div><div class="kpi-val" id="day-sale">RWF 0</div></div>
+      <div class="card y"><div class="kpi-title">Inyungu Yabonetse Uyu Munsi</div><div class="kpi-val" id="day-prof">RWF 0</div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Ibyagurishijwe Uyu Munsi</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Isaha</th><th>Igicuruzwa</th><th>Ingano</th><th>Amafaranga</th></tr></thead><tbody id="dayBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- MOST SOLD PRODUCTS -->
+  <div id="page-top" class="page">
+    <div class="card">
+      <h3 style="margin-bottom:8px;">MOST SOLD PRODUCTS</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Igicuruzwa</th><th>Ingano Yagurishijwe</th><th>Amafaranga Byinjije</th></tr></thead><tbody id="topBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- UBWOROZI -->
+  <div id="page-farm" class="page">
+    <div class="card">
+      <h3 style="margin-bottom:10px;">UBWOROZI (MIN 3 MONTHS)</h3>
+      <div class="cards">
+        <div class="card g"><div class="kpi-title">Yinjiye (Ubworozi)</div><div class="kpi-val" id="f-in">RWF 0</div></div>
+        <div class="card r"><div class="kpi-title">Yasohotse (Ubworozi)</div><div class="kpi-val" id="f-out">RWF 0</div></div>
+        <div class="card y"><div class="kpi-title">Inyungu (Min 3 Months)</div><div class="kpi-val" id="f-3m">RWF 0</div></div>
+      </div>
+      <form onsubmit="addFarm(event)">
+        <div class="grid2">
+          <div><label>Itariki</label><input type="date" id="f-date" required></div>
+          <div><label>Igikorwa</label><input type="text" id="f-act" required></div>
+          <div><label>Ubwoko</label><select id="f-type"><option value="In">Inyungu / Yinjiye</option><option value="Out">Ikiguzi / Yasohotse</option></select></div>
+          <div><label>Amafaranga (RWF)</label><input type="number" id="f-amt" step="any" min="0" required></div>
+        </div>
+        <button type="submit" class="btn-green">BIKA</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap"><table><thead><tr><th>Itariki</th><th>Igikorwa</th><th>Ubwoko</th><th>Amafaranga</th></tr></thead><tbody id="fBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- RAPORO -->
+  <div id="page-rep" class="page">
+    <div class="card">
+      <h3 style="margin-bottom:10px;">RAPORO — ERIC INTERPRISE</h3>
+      <div class="grid2 no-print">
+        <div>
+          <label>Hitamo Icyo Ukurura</label>
+          <select id="r-scope" onchange="drawReport()">
+            <option value="ALL">Raporo Yose</option>
+            <option value="SALE">Ibyagurishijwe Gusa</option>
+            <option value="PUR">Ibyinjiye Gusa</option>
+            <option value="EXP">Ibyasohotse Gusa</option>
+            <option value="DEBT">Amadeni Gusa</option>
+            <option value="FARM">Ubworozi Gusa</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+          <button type="button" class="btn-gold" onclick="exportCSV()">DOWNLOAD CSV</button>
+          <button type="button" class="btn-green" onclick="window.print()">PRINT</button>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Itariki</th><th>Icyiciro</th><th>Ibisobanuro</th><th>Amafaranga</th></tr></thead><tbody id="rBody"></tbody></table></div>
+      <p style="margin-top:10px;font-weight:bold;font-size:12px;">Yakozwe na Eric Interprise</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = ["Rice","Sugar","Kawunga","Beans","Donuts","Cooking Oil","Charcoal","Soap","Tea","Porridge","Milk","Drinks","Vegetables","Cassava Flour","Others"];
+const STORE_KEY = "eric_interprise_data";
+let data = { purchases:[], sales:[], stock:[], debts:[], expenses:[], farm:[] };
+const today = () => new Date().toISOString().slice(0,10);
+const fmt = n => "RWF " + Number(n||0).toLocaleString();
+
+function load(){ try{ const d = JSON.parse(localStorage.getItem(STORE_KEY)); if(d) data = Object.assign(data, d); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(data)); }catch(e){} }
+function msg(t){ const el = document.getElementById("alertBox"); el.textContent = t; el.style.display = "block"; setTimeout(()=>el.style.display="none", 2500); }
+
+function openTab(name){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page-" + name).classList.add("active");
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  drawAll();
+}
+
+function initSelects(){
+  ["p-prod","s-prod","st-prod","d-prod"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.innerHTML = `<option value="">-- Hitamo --</option>` + ITEMS.map(x => `<option value="${x}">${x}</option>`).join("");
+  });
+}
+
+function checkOther(selId, otherId){
+  const v = document.getElementById(selId).value;
+  document.getElementById(otherId + "-wrap").style.display = v === "Others" ? "block" : "none";
+}
+
+function getProd(selId, otherId){
+  const v = document.getElementById(selId).value;
+  return v === "Others" ? (document.getElementById(otherId).value.trim() || "Others") : v;
+}
+
+function touchStock(name, addIn, addSold, buy, sell){
+  let st = data.stock.find(x => x.name.toLowerCase() === name.toLowerCase());
+  if(!st){ st = { name, inQty:0, soldQty:0, buy:0, sell:0 }; data.stock.push(st); }
+  st.inQty += Number(addIn||0);
+  st.soldQty += Number(addSold||0);
+  if(Number(buy)>0) st.buy = Number(buy);
+  if(Number(sell)>0) st.sell = Number(sell);
+}
+
+function calcP(){ document.getElementById("p-total").value = fmt((+document.getElementById("p-qty").value||0) * (+document.getElementById("p-price").value||0)); }
+function calcS(){ document.getElementById("s-total").value = fmt((+document.getElementById("s-qty").value||0) * (+document.getElementById("s-price").value||0)); }
+
+function addPurchase(e){
+  e.preventDefault();
+  const prod = getProd("p-prod","p-other");
+  const qty = +document.getElementById("p-qty").value||0;
+  const price = +document.getElementById("p-price").value||0;
+  const total = qty * price;
+  data.purchases.unshift({ id:Date.now(), date:document.getElementById("p-date").value||today(), prod, qty, price, total, paid:+document.getElementById("p-paid").value||0, sup:document.getElementById("p-sup").value.trim() });
+  touchStock(prod, qty, 0, price, 0);
+  save(); e.target.reset(); document.getElementById("p-date").value = today(); calcP(); msg("Byabitswe!"); drawAll();
+}
+
+function addSale(e){
+  e.preventDefault();
+  const prod = getProd("s-prod","s-other");
+  const qty = +document.getElementById("s-qty").value||0;
+  const price = +document.getElementById("s-price").value||0;
+  const total = qty * price;
+  const cust = document.getElementById("s-cust").value.trim();
+  const pay = document.getElementById("s-pay").value;
+  const st = data.stock.find(x => x.name.toLowerCase() === prod.toLowerCase());
+  const avail = st ? (st.inQty - st.soldQty) : 0;
+  if(st && qty > avail){ msg("Stock ntihagije!"); return; }
+  const cost = st ? (st.buy||0) : 0;
+  data.sales.unshift({ id:Date.now(), date:today(), dt:new Date().toLocaleString(), prod, qty, price, total, cust, pay, cost });
+  touchStock(prod, 0, qty, 0, price);
+  if(pay === "Ideni") data.debts.unshift({ id:Date.now()+1, cust:cust||"Umukiriya", prod, amount:total, paid:0 });
+  save(); e.target.reset(); document.getElementById("s-dt").value = new Date().toLocaleString(); calcS(); msg("Byabitswe!"); drawAll();
+}
+
+function addStock(e){
+  e.preventDefault();
+  const prod = getProd("st-prod","st-other");
+  touchStock(prod, +document.getElementById("st-in").value||0, 0, +document.getElementById("st-buy").value||0, +document.getElementById("st-sell").value||0);
+  save(); e.target.reset(); msg("Stock yabitswe!"); drawAll();
+}
+
+function addDebt(e){
+  e.preventDefault();
+  data.debts.unshift({ id:Date.now(), cust:document.getElementById("d-cust").value.trim()||"Umukiriya", prod:getProd("d-prod","d-other")||"Ibindi", amount:+document.getElementById("d-amt").value||0, paid:+document.getElementById("d-paid").value||0 });
+  save(); e.target.reset(); msg("Ideni ryabitswe!"); drawAll();
+}
+
+function payOff(id){
+  const d = data.debts.find(x => x.id === id);
+  if(!d) return;
+  const rem = Math.max(0, d.amount - d.paid);
+  const v = +prompt("Asigaje " + fmt(rem) + ". Andika ayo yishyuye:", rem);
+  if(v > 0){ d.paid = Math.min(d.amount, d.paid + v); save(); drawAll(); }
+}
+
+function addExpense(e){
+  e.preventDefault();
+  data.expenses.unshift({ id:Date.now(), date:document.getElementById("e-date").value||today(), what:document.getElementById("e-what").value.trim(), amt:+document.getElementById("e-amt").value||0, cat:document.getElementById("e-cat").value });
+  save(); e.target.reset(); document.getElementById("e-date").value = today(); msg("Byabitswe!"); drawAll();
+}
+
+function addFarm(e){
+  e.preventDefault();
+  data.farm.unshift({ id:Date.now(), date:document.getElementById("f-date").value||today(), act:document.getElementById("f-act").value.trim(), type:document.getElementById("f-type").value, amt:+document.getElementById("f-amt").value||0 });
+  save(); e.target.reset(); document.getElementById("f-date").value = today(); msg("Byabitswe!"); drawAll();
+}
+
+function delRec(key, id){
+  if(!confirm("Uremeza?")) return;
+  data[key] = data[key].filter(x => x.id !== id);
+  save(); drawAll();
+}
+
+function drawAll(){
+  const tIn = data.purchases.reduce((a,b)=>a+(b.total||0),0);
+  const tOut = data.expenses.reduce((a,b)=>a+(b.amt||0),0);
+  const tSt = data.stock.reduce((a,b)=>a+Math.max(0,(b.inQty||0)-(b.soldQty||0)),0);
+  const rev = data.sales.reduce((a,b)=>a+(b.total||0),0);
+  const cogs = data.sales.reduce((a,b)=>a+((b.qty||0)*(b.cost||0)),0);
+  document.getElementById("k-in").textContent = fmt(tIn);
+  document.getElementById("k-out").textContent = fmt(tOut);
+  document.getElementById("k-stock").textContent = tSt;
+  document.getElementById("k-profit").textContent = fmt(rev - cogs - tOut);
+
+  const rec = [];
+  data.sales.forEach(x=>rec.push({d:x.date,a:"Byagurishijwe",p:x.prod,q:x.qty,m:x.total,t:x.id}));
+  data.purchases.forEach(x=>rec.push({d:x.date,a:"Byinjiye",p:x.prod,q:x.qty,m:x.total,t:x.id}));
+  data.expenses.forEach(x=>rec.push({d:x.date,a:"Byasohotse",p:x.what,q:"-",m:x.amt,t:x.id}));
+  rec.sort((a,b)=>b.t-a.t);
+  document.getElementById("recentBody").innerHTML = rec.slice(0,5).map(r=>`<tr><td>${r.d}</td><td>${r.a}</td><td>${r.p}</td><td>${r.q}</td><td>${fmt(r.m)}</td></tr>`).join("") || `<tr><td colspan="5">Nta makuru.</td></tr>`;
+
+  document.getElementById("pBody").innerHTML = data.purchases.map(p=>`<tr><td>${p.date}</td><td>${p.prod}</td><td>${p.qty}</td><td>${fmt(p.total)}</td><td>${fmt(p.paid)}</td><td>${p.sup||"-"}</td><td><button class="btn-red" onclick="delRec('purchases',${p.id})">X</button></td></tr>`).join("");
+  document.getElementById("sBody").innerHTML = data.sales.map(s=>`<tr><td>${s.dt||s.date}</td><td>${s.prod}</td><td>${s.qty}</td><td>${fmt(s.total)}</td><td>${s.cust||"-"}</td><td>${s.pay}</td><td><button class="btn-red" onclick="delRec('sales',${s.id})">X</button></td></tr>`).join("");
+  document.getElementById("stBody").innerHTML = data.stock.map(s=>{ const rem=Math.max(0,s.inQty-s.soldQty); return `<tr><td>${s.name}</td><td>${s.inQty}</td><td>${s.soldQty}</td><td><b>${rem}</b></td><td>${fmt(s.buy)}</td><td>${fmt(s.sell)}</td><td>${rem===0?"Yarashize 🔴":rem<5?"Igiye gushira 🟡":"Ihari 🟢"}</td></tr>`; }).join("");
+  document.getElementById("dBody").innerHTML = data.debts.map(d=>{ const rem=Math.max(0,d.amount-d.paid); return `<tr><td>${d.cust}</td><td>${d.prod}</td><td>${fmt(d.amount)}</td><td>${fmt(d.paid)}</td><td><b>${fmt(rem)}</b></td><td>${rem===0?"YISHYUYE ✅":"IRACYARIHO"}</td><td>${rem>0?`<button class="btn-green" onclick="payOff(${d.id})">Yishyuye</button>`:""}</td></tr>`; }).join("");
+  document.getElementById("eBody").innerHTML = data.expenses.map(e=>`<tr><td>${e.date}</td><td>${e.what}</td><td>${fmt(e.amt)}</td><td>${e.cat}</td><td><button class="btn-red" onclick="delRec('expenses',${e.id})">X</button></td></tr>`).join("");
+
+  const td = today();
+  const sTd = data.sales.filter(s=>s.date===td);
+  const eTd = data.expenses.filter(e=>e.date===td);
+  const revTd = sTd.reduce((a,b)=>a+(b.total||0),0);
+  const cogsTd = sTd.reduce((a,b)=>a+((b.qty||0)*(b.cost||0)),0);
+  const expTd = eTd.reduce((a,b)=>a+(b.amt||0),0);
+  document.getElementById("day-sale").textContent = fmt(revTd);
+  document.getElementById("day-prof").textContent = fmt(revTd - cogsTd - expTd);
+  document.getElementById("dayBody").innerHTML = sTd.map(s=>`<tr><td>${s.dt||s.date}</td><td>${s.prod}</td><td>${s.qty}</td><td>${fmt(s.total)}</td></tr>`).join("") || `<tr><td colspan="4">Nta byagurishijwe uyu munsi.</td></tr>`;
+
+  const topMap = {};
+  data.sales.forEach(s=>{ if(!topMap[s.prod]) topMap[s.prod]={p:s.prod,q:0,m:0}; topMap[s.prod].q+=s.qty; topMap[s.prod].m+=s.total; });
+  const topArr = Object.values(topMap).sort((a,b)=>b.q-a.q);
+  document.getElementById("topBody").innerHTML = topArr.map((x,i)=>`<tr><td>#${i+1}</td><td><b>${x.p}</b></td><td>${x.q}</td><td>${fmt(x.m)}</td></tr>`).join("") || `<tr><td colspan="4">Nta bicuruzwa.</td></tr>`;
+
+  const fIn = data.farm.filter(x=>x.type==="In").reduce((a,b)=>a+b.amt,0);
+  const fOut = data.farm.filter(x=>x.type==="Out").reduce((a,b)=>a+b.amt,0);
+  const cut = new Date(); cut.setMonth(cut.getMonth()-3);
+  const f3m = data.farm.filter(x=>x.date>=cut.toISOString().slice(0,10)).reduce((a,b)=>x.type==="In"?a+b.amt:a-b.amt,0);
+  document.getElementById("f-in").textContent = fmt(fIn);
+  document.getElementById("f-out").textContent = fmt(fOut);
+  document.getElementById("f-3m").textContent = fmt(f3m);
+  document.getElementById("fBody").innerHTML = data.farm.map(f=>`<tr><td>${f.date}</td><td>${f.act}</td><td>${f.type==="In"?"Yinjiye":"Yasohotse"}</td><td>${fmt(f.amt)}</td></tr>`).join("");
+
+  drawReport();
+}
+
+function getRepRows(){
+  const sc = document.getElementById("r-scope").value;
+  const rows = [];
+  if(sc==="ALL"||sc==="SALE") data.sales.forEach(x=>rows.push({d:x.date,c:"Byagurishijwe",i:x.prod+" ("+x.qty+")",m:x.total}));
+  if(sc==="ALL"||sc==="PUR") data.purchases.forEach(x=>rows.push({d:x.date,c:"Byinjiye",i:x.prod+" ("+x.qty+")",m:x.total}));
+  if(sc==="ALL"||sc==="EXP") data.expenses.forEach(x=>rows.push({d:x.date,c:"Byasohotse",i:x.what,m:x.amt}));
+  if(sc==="ALL"||sc==="DEBT") data.debts.forEach(x=>rows.push({d:today(),c:"Ideni",i:x.cust+" - "+x.prod,m:Math.max(0,x.amount-x.paid)}));
+  if(sc==="ALL"||sc==="FARM") data.farm.forEach(x=>rows.push({d:x.date,c:"Ubworozi",i:x.act,m:x.amt}));
+  return rows;
+}
+
+function drawReport(){
+  const rows = getRepRows();
+  document.getElementById("rBody").innerHTML = rows.map(r=>`<tr><td>${r.d}</td><td>${r.c}</td><td>${r.i}</td><td>${fmt(r.m)}</td></tr>`).join("") || `<tr><td colspan="4">Nta makuru.</td></tr>`;
+}
+
+function exportCSV(){
+  const rows = getRepRows();
+  const csv = ["Itariki,Icyiciro,Ibisobanuro,Amafaranga", ...rows.map(r=>`"${r.d}","${r.c}","${r.i}",${r.m}`), `"","","Yakozwe na Eric Interprise",""`].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = "Eric_Interprise_Raporo.csv";
+  a.click();
+}
+
+function exportBackup(){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
+  a.download = "Eric_Interprise_Backup.json";
+  a.click();
+}
+
+function importBackup(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      data = Object.assign({ purchases:[], sales:[], stock:[], debts:[], expenses:[], farm:[] }, JSON.parse(r.result));
+      save(); msg("Backup yasubijwemo!"); drawAll();
+    }catch(err){ msg("File ntabwo ari yo!"); }
+  };
+  r.readAsText(f);
+}
+
+load();
+initSelects();
+document.getElementById("p-date").value = today();
+document.getElementById("e-date").value = today();
+document.getElementById("f-date").value = today();
+document.getElementById("s-dt").value = new Date().toLocaleString();
+drawAll();
+</script>
+</body>
+</html>
